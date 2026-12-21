@@ -2,7 +2,7 @@
   "name": "sentinel-b2b",
   "version": "1.0.0",
   "description": "SSL, domain-expiry and DNS monitoring for agencies (early access)",
-  "main": "src/engine.ts",
+  "main": "api/index.mjs",
   "type": "module",
   "scripts": {
     "start": "node --experimental-strip-types src/server.ts",
