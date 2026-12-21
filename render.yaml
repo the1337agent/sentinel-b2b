@@ -1,0 +1,32 @@
+# Render Blueprint — free web service. Deploy: Render dashboard > New > Blueprint > pick repo.
+# Free tier spins down when idle (cold starts) and has an ephemeral filesystem:
+# set LEAD_WEBHOOK_URL so leads survive restarts.
+services:
+  - type: web
+    name: sentinel-b2b
+    runtime: node
+    plan: free
+    buildCommand: "true"   # zero dependencies, nothing to build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: PUBLIC_BASE_URL
+        sync: false  # e.g. https://sentinel-b2b.onrender.com
+      - key: CHECK_API_KEY
+        generateValue: true
+      - key: LEAD_WEBHOOK_URL
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false  # sk_test_... first; live requires ALLOW_LIVE_STRIPE=true
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_STARTER
+        sync: false
+      - key: STRIPE_PRICE_GROWTH
+        sync: false
+      - key: ALLOW_LIVE_STRIPE
+        value: "false"

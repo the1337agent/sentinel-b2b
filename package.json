@@ -1,0 +1,26 @@
+{
+  "name": "sentinel-b2b",
+  "version": "1.0.0",
+  "description": "SSL, domain-expiry and DNS monitoring for agencies (early access)",
+  "main": "src/engine.ts",
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types src/server.ts",
+    "run-check": "node --experimental-strip-types src/engine.ts",
+    "scan": "node --experimental-strip-types src/scanner-cli.ts",
+    "test": "node --test --experimental-strip-types tests/checkers.test.ts tests/security.test.ts tests/server.test.ts"
+  },
+  "keywords": [
+    "autonomous",
+    "b2b",
+    "ssl-monitor",
+    "domain-expiry",
+    "compliance",
+    "alerting"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  }
+}
